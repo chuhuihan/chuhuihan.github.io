@@ -1,14 +1,84 @@
 /* Custom styles layered on top of Tailwind utilities */
 
-/* Accent color (single place to tweak) */
-:root {
+/* Theme + accent tokens */
+:root,
+[data-theme="dark"] {
+  --bg: #191a1a;
+  --text: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --text-subtle: #71717a;
+  --heading: #f4f4f5;
+  --body: #e4e4e7;
+  --link: #e4e4e7;
+  --border: rgba(255, 255, 255, 0.1);
+  --surface: #27272a;
+  --surface-hover: #3f3f46;
+  --control-bg: rgba(25, 26, 26, 0.85);
+  --control-border: rgba(255, 255, 255, 0.14);
   --accent: #5397e4;
   --accent-muted: rgba(83, 151, 228, 0.25);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f2f3f5;
+  --text: #18181b;
+  --text-muted: #52525b;
+  --text-subtle: #71717a;
+  --heading: #18181b;
+  --body: #3f3f46;
+  --link: #27272a;
+  --border: rgba(24, 24, 27, 0.12);
+  --surface: #ffffff;
+  --surface-hover: #e4e4e7;
+  --control-bg: rgba(242, 243, 245, 0.9);
+  --control-border: rgba(24, 24, 27, 0.14);
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Bridge common Tailwind utilities into theme tokens */
+.text-zinc-100,
+.text-zinc-200 {
+  color: var(--text) !important;
+}
+
+.text-zinc-300 {
+  color: var(--body) !important;
+}
+
+.text-zinc-400 {
+  color: var(--text-muted) !important;
+}
+
+.text-zinc-500 {
+  color: var(--text-subtle) !important;
+}
+
+.border-white\/10 {
+  border-color: var(--border) !important;
+}
+
+.ring-white\/10 {
+  --tw-ring-color: var(--border) !important;
+}
+
+ol.border-l {
+  border-left-color: var(--border);
+}
+
+.hover\:text-white:hover {
+  color: var(--heading) !important;
 }
 
 /* Accent link hover */
 a.link-accent {
-  color: rgb(228 228 231);
+  color: var(--link);
   transition: color 0.2s ease;
 }
 a.link-accent:hover {
@@ -23,9 +93,10 @@ a.link-accent:hover {
 
 /* Project/button links: accent border and hover */
 a.btn-accent {
-  border-color: rgb(63 63 70);
-  color: rgb(228 228 231);
-  transition: border-color 0.2s ease, color 0.2s ease;
+  border-color: var(--surface-hover);
+  color: var(--link);
+  background-color: var(--surface);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
 a.btn-accent:hover {
   border-color: var(--accent);
@@ -132,23 +203,23 @@ a.btn-accent:hover {
 
 /* Simple design-system style helpers used on projects page */
 .text-body {
-  color: rgb(228 228 231);
+  color: var(--body);
 }
 
 .text-heading {
-  color: rgb(244 244 245);
+  color: var(--heading);
 }
 
 .bg-neutral-secondary-medium {
-  background-color: rgb(39 39 42);
+  background-color: var(--surface);
 }
 
 .bg-neutral-tertiary-medium {
-  background-color: rgb(63 63 70);
+  background-color: var(--surface-hover);
 }
 
 .border-default-medium {
-  border-color: rgb(63 63 70);
+  border-color: var(--surface-hover);
 }
 
 
@@ -159,6 +230,150 @@ a.btn-accent:hover {
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* Theme controls — top-center hover dock */
+.theme-dock {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+}
+
+.theme-dock-hit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.85rem 0.85rem;
+  min-width: 4.5rem;
+}
+
+.theme-dock-hint {
+  appearance: none;
+  border: none;
+  position: relative;
+  display: block;
+  width: 2.5rem;
+  height: 1rem;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.theme-dock-hint::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.6rem;
+  height: 0.18rem;
+  border-radius: 999px;
+  background: var(--accent);
+  opacity: 0.45;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.2s ease, width 0.2s ease;
+}
+
+.theme-dock-hit:hover .theme-dock-hint::after,
+.theme-dock-hit:focus-within .theme-dock-hint::after,
+.theme-dock.is-open .theme-dock-hint::after {
+  opacity: 1;
+  width: 2.1rem;
+}
+
+.theme-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  padding: 0.4rem;
+  border: 1px solid var(--control-border);
+  border-radius: 999px;
+  background: var(--control-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-0.4rem);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.theme-dock-hit:hover .theme-controls,
+.theme-dock-hit:focus-within .theme-controls,
+.theme-dock.is-open .theme-controls {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.theme-toggle,
+.accent-swatch {
+  appearance: none;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.theme-toggle {
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: var(--text);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background-color: var(--border);
+}
+
+.theme-toggle svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+[data-theme="light"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+[data-theme="light"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+.accent-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-left: 0.35rem;
+  border-left: 1px solid var(--control-border);
+}
+
+.accent-swatch {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 999px;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.accent-swatch:hover {
+  transform: scale(1.12);
+}
+
+.accent-swatch[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px var(--bg),
+    0 0 0 3.5px var(--swatch);
 }
 
 /* Motion reduction */
@@ -175,5 +390,14 @@ a.btn-accent:hover {
     animation: none;
     opacity: 1;
     border-right: none;
+  }
+
+  body {
+    transition: none;
+  }
+
+  .theme-dock-hint,
+  .theme-controls {
+    transition: none;
   }
 }

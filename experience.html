@@ -1,14 +1,55 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Experience – Chuhui Han</title>
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("theme") || "dark";
+        var accent = localStorage.getItem("accent") || "#5397e4";
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.setProperty("--accent", accent);
+        var cleaned = accent.replace("#", "");
+        if (cleaned.length === 3) cleaned = cleaned.split("").map(function (c) { return c + c; }).join("");
+        var n = parseInt(cleaned, 16);
+        document.documentElement.style.setProperty(
+          "--accent-muted",
+          "rgba(" + ((n >> 16) & 255) + ", " + ((n >> 8) & 255) + ", " + (n & 255) + ", 0.25)"
+        );
+      } catch (e) {}
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css" />
 </head>
 
-<body class="h-screen bg-[#191A1A] text-zinc-100 flex flex-col overflow-hidden">
+<body class="h-screen text-zinc-100 flex flex-col overflow-hidden">
+  <div class="theme-dock">
+    <div class="theme-dock-hit">
+      <button type="button" class="theme-dock-hint" aria-label="Show theme controls"></button>
+      <div class="theme-controls" role="group" aria-label="Theme controls">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+        </button>
+        <div class="accent-picker" role="group" aria-label="Accent color">
+          <button type="button" class="accent-swatch" data-accent="#5397e4" style="--swatch:#5397e4" aria-label="Blue accent" aria-pressed="true"></button>
+          <button type="button" class="accent-swatch" data-accent="#2a9d8f" style="--swatch:#2a9d8f" aria-label="Teal accent" aria-pressed="false"></button>
+          <button type="button" class="accent-swatch" data-accent="#e07a5f" style="--swatch:#e07a5f" aria-label="Coral accent" aria-pressed="false"></button>
+          <button type="button" class="accent-swatch" data-accent="#c9a227" style="--swatch:#c9a227" aria-label="Gold accent" aria-pressed="false"></button>
+          <button type="button" class="accent-swatch" data-accent="#6b8f71" style="--swatch:#6b8f71" aria-label="Sage accent" aria-pressed="false"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <main class="w-full flex flex-col overflow-hidden flex-1">
     <div class="mx-auto max-w-5xl w-full px-6 py-8 md:py-12 space-y-8 flex flex-col overflow-hidden flex-1">
 
@@ -97,5 +138,6 @@
         
       </div>
   </main>
+  <script src="theme.js"></script>
 </body>
 </html>

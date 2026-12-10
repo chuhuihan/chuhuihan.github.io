@@ -1,8 +1,18 @@
 (function () {
   var STORAGE_THEME = "theme";
   var STORAGE_ACCENT = "accent";
+  var STORAGE_ATM = "atmosphere";
   var DEFAULT_THEME = "dark";
   var DEFAULT_ACCENT = "#5397e4";
+  var DEFAULT_ATM = "none";
+  var ALLOWED_ATM = {
+    none: 1,
+    glow: 1,
+    grid: 1,
+    motion: 1,
+    horizon: 1,
+    scan: 1
+  };
 
   function hexToRgba(hex, alpha) {
     var cleaned = hex.replace("#", "");
@@ -36,7 +46,23 @@
     }
   }
 
+  function normalizeHex(hex) {
+    if (!hex) return DEFAULT_ACCENT;
+    var cleaned = String(hex).trim().replace("#", "").toLowerCase();
+    if (cleaned.length === 3) {
+      cleaned = cleaned
+        .split("")
+        .map(function (ch) {
+          return ch + ch;
+        })
+        .join("");
+    }
+    if (!/^[0-9a-f]{6}$/.test(cleaned)) return DEFAULT_ACCENT;
+    return "#" + cleaned;
+  }
+
   function applyAccent(accent) {
+    accent = normalizeHex(accent);
     document.documentElement.style.setProperty("--accent", accent);
     document.documentElement.style.setProperty(
       "--accent-muted",
@@ -45,10 +71,35 @@
     try {
       localStorage.setItem(STORAGE_ACCENT, accent);
     } catch (e) {}
+
+    var matched = false;
     document.querySelectorAll(".accent-swatch").forEach(function (btn) {
+      var isMatch = normalizeHex(btn.getAttribute("data-accent")) === accent;
+      btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
+      if (isMatch) matched = true;
+    });
+
+    var customInput = document.getElementById("accent-custom");
+    var customWrap = document.querySelector(".accent-custom");
+    if (customInput) customInput.value = accent;
+    if (customWrap) {
+      customWrap.classList.toggle("is-active", !matched);
+      customWrap.setAttribute("aria-pressed", !matched ? "true" : "false");
+    }
+  }
+
+  function applyAtmosphere(mode) {
+    if (!ALLOWED_ATM[mode]) mode = DEFAULT_ATM;
+    document.body.setAttribute("data-atm", mode);
+    var layer = document.querySelector(".home-atmosphere");
+    if (layer) layer.setAttribute("data-atm", mode);
+    try {
+      localStorage.setItem(STORAGE_ATM, mode);
+    } catch (e) {}
+    document.querySelectorAll("[data-atm-option]").forEach(function (btn) {
       btn.setAttribute(
         "aria-pressed",
-        btn.getAttribute("data-accent") === accent ? "true" : "false"
+        btn.getAttribute("data-atm-option") === mode ? "true" : "false"
       );
     });
   }
@@ -64,8 +115,12 @@
   function init() {
     var theme = getStored(STORAGE_THEME, DEFAULT_THEME);
     var accent = getStored(STORAGE_ACCENT, DEFAULT_ACCENT);
+    var atmosphere = getStored(STORAGE_ATM, "") || getStored("atmPreview", DEFAULT_ATM);
     applyTheme(theme);
     applyAccent(accent);
+    if (document.querySelector("[data-atm-option]")) {
+      applyAtmosphere(atmosphere);
+    }
 
     var toggle = document.getElementById("theme-toggle");
     if (toggle) {
@@ -84,12 +139,35 @@
       });
     });
 
+    var customInput = document.getElementById("accent-custom");
+    var colorPickerOpen = false;
+    if (customInput) {
+      customInput.addEventListener("input", function () {
+        applyAccent(customInput.value);
+      });
+      customInput.addEventListener("change", function () {
+        applyAccent(customInput.value);
+      });
+      customInput.addEventListener("focus", function () {
+        colorPickerOpen = true;
+      });
+      customInput.addEventListener("blur", function () {
+        colorPickerOpen = false;
+      });
+    }
+
+    document.querySelectorAll("[data-atm-option]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyAtmosphere(btn.getAttribute("data-atm-option"));
+      });
+    });
+
     var dock = document.querySelector(".theme-dock");
     var hit = document.querySelector(".theme-dock-hit");
     var hint = document.querySelector(".theme-dock-hint");
 
     function closeDock() {
-      if (!dock) return;
+      if (!dock || colorPickerOpen) return;
       dock.classList.remove("is-open");
       var active = document.activeElement;
       if (active && dock.contains(active) && typeof active.blur === "function") {

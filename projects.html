@@ -1,24 +1,67 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Projects – Chuhui Han</title>
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("theme") || "dark";
+        var accent = localStorage.getItem("accent") || "#5397e4";
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.setProperty("--accent", accent);
+        var cleaned = accent.replace("#", "");
+        if (cleaned.length === 3) cleaned = cleaned.split("").map(function (c) { return c + c; }).join("");
+        var n = parseInt(cleaned, 16);
+        document.documentElement.style.setProperty(
+          "--accent-muted",
+          "rgba(" + ((n >> 16) & 255) + ", " + ((n >> 8) & 255) + ", " + (n & 255) + ", 0.25)"
+        );
+      } catch (e) {}
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css" />
 </head>
 
-<body class="h-screen bg-[#191A1A] text-zinc-100 flex flex-col overflow-hidden">
+<body class="h-screen text-zinc-100 flex flex-col overflow-hidden">
+  <div class="theme-dock">
+    <div class="theme-dock-hit">
+      <button type="button" class="theme-dock-hint" aria-label="Show theme controls"></button>
+      <div class="theme-controls" role="group" aria-label="Theme controls">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+        </button>
+        <div class="accent-picker" role="group" aria-label="Accent color">
+          <button type="button" class="accent-swatch" data-accent="#5397e4" style="--swatch:#5397e4" aria-label="Blue accent" aria-pressed="true"></button>
+          <button type="button" class="accent-swatch" data-accent="#2a9d8f" style="--swatch:#2a9d8f" aria-label="Teal accent" aria-pressed="false"></button>
+          <button type="button" class="accent-swatch" data-accent="#e07a5f" style="--swatch:#e07a5f" aria-label="Coral accent" aria-pressed="false"></button>
+          <button type="button" class="accent-swatch" data-accent="#c9a227" style="--swatch:#c9a227" aria-label="Gold accent" aria-pressed="false"></button>
+          <button type="button" class="accent-swatch" data-accent="#6b8f71" style="--swatch:#6b8f71" aria-label="Sage accent" aria-pressed="false"></button>
+          <label class="accent-custom" aria-label="Custom accent color" aria-pressed="false">
+            <input type="color" id="accent-custom" value="#5397e4" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <main class="w-full flex flex-col overflow-hidden flex-1">
     <div class="mx-auto max-w-5xl w-full px-6 py-8 md:py-12 space-y-8 flex flex-col overflow-hidden flex-1">
 
       <header class="flex flex-col items-center md:items-start gap-6 text-center md:text-left flex-shrink-0">
-              <a href="index.html" class="link-accent font-mono group w-fit underline decoration-dotted underline-offset-4 text-sm">
-                  <span class="ml-1 inline-block transition-transform group-hover:translate-x-[-0.2rem]">←</span>
-                  back home
+              <a href="index.html" class="link-accent font-mono group w-fit text-sm">
+                  <span class="ml-1 inline-block transition-transform group-hover:translate-x-[-0.2rem]">←</span> <span class="underline decoration-dotted underline-offset-4">home</span>
               </a>
         <h1 class="font-[Newsreader] italic text-3xl md:text-4xl lg:text-5xl leading-tight fade-title">
-          Projects and Experience
+          Projects
         </h1>
         <p class="font-mono text-zinc-400 text-md fade-phrase">
           <span class="typewriter typewriter-projects">Some of the things I've been working on lately</span>
@@ -26,11 +69,24 @@
       </header>
 
       <ol class="relative border-l border-white/10 overflow-y-auto pl-6 flex-1 fade-projects no-scrollbar">
+        <li class="timeline-item relative mb-6 pl-4">
+          <span class="dot absolute -left-2 top-3 w-3 h-3 rounded-full bg-zinc-400 border-2 border-white/10 transition-transform"></span>
+          <div class="content pr-2">
+            <time class="text-sm font-mono leading-none text-body">MAR 2026 - Current</time>
+            <h3 class="text-lg font-mono bold text-heading my-2">Bay Area Climbing Resole</h3>
+            <p class="tech-stack">Next.js · Tailwind · TypeScript · Supabase · Node.js · Express</p>
+            <p class="mb-4 text-base font-normal text-body">Working on a side project to create a platform for climbers to find and book resole services in the Bay Area.</p>
+            <a href="https://bayareaclimbingresole.vercel.app" target = "_blank" rel = "noopener noreferrer" class="btn-accent inline-flex items-center bg-neutral-secondary-medium box-border border shadow-xs font-mono leading-5 rounded-base text-sm px-4 py-2.5 focus:ring-4 focus:ring-neutral-tertiary focus:outline-none">
+              check it out!
+            </a>
+          </div>
+        </li>
           <li class="timeline-item relative mb-6 pl-4">
             <span class="dot absolute -left-2 top-3 w-3 h-3 rounded-full bg-zinc-400 border-2 border-white/10 transition-transform"></span>
             <div class="content pr-2">
-              <time class="text-sm font-mono leading-none text-body">NOV 2025 - Current</time>
+              <time class="text-sm font-mono leading-none text-body">NOV 2025 - FEB 2026</time>
               <h3 class="text-lg font-mono bold text-heading my-2">Chefin</h3>
+              <p class="tech-stack">Next.js · Express · MongoDB · shadcn/ui</p>
               <p class="mb-4 text-base font-normal text-body">Cooking app that generates recipes based on a user’s available ingredients, optimizing to use as many inputs as possible while maintaining realistic cooking constraints.
 
                 Built with Next.js and Express.js, with ingredient and recipe persistence in MongoDB. Designed with RESTful APIs in mind for ingredient management, recipe generation, and saved recipes.
@@ -50,10 +106,11 @@
             <div class="content pr-2">
               <time class="mb-1 text-sm font-mono leading-none text-body">NOV 2025 - DEC 2025</time>
               <h3 class="text-lg font-mono bold text-heading my-2">Semiconductor Market Prediction</h3>
+              <p class="tech-stack">Python · Time-series ML · Feature engineering · RMSE</p>
               <p class="mb-4 text-base font-normal text-body">Collaborated in a team of five to analyze historical semiconductor industry and financial market data to predict short-term and medium-term market trends.
 
                 Designed, trained, and evaluated three different machine learning models, comparing performance using metrics such as RMSE. Focused on feature engineering from time-series financial data and assessing model robustness under volatile market conditions.</p>
-              <a href="media/mlreport.pdf" target = "_blank" rel = "noopener noreferrer" class="btn-accent inline-flex items-center bg-neutral-secondary-medium box-border border shadow-xs font-mono leading-5 rounded-base text-sm px-4 py-2.5 focus:ring-4 focus:ring-neutral-tertiary focus:outline-none">
+              <a href="media/pdfs/mlreport.pdf" target = "_blank" rel = "noopener noreferrer" class="btn-accent inline-flex items-center bg-neutral-secondary-medium box-border border shadow-xs font-mono leading-5 rounded-base text-sm px-4 py-2.5 focus:ring-4 focus:ring-neutral-tertiary focus:outline-none">
                 market prediction writeup
               </a>
             </div>
@@ -63,10 +120,11 @@
             <div class="content pr-2">
               <time class="mb-1 text-sm font-mono leading-none text-body">AUG 2025 - DEC 2025</time>
               <h3 class="text-lg font-mono bold text-heading my-2">Computer Vision</h3>
+              <p class="tech-stack">Python · NumPy · OpenCV · Multiview geometry</p>
               <p class="mb-4 text-base font-normal text-body">Collection of projects exploring computer vision from first principles, spanning image formation, image processing, multi-view geometry, and modern generative models for UC Berkeley course CS180.
 
                 Implemented core vision techniques including image filtering and convolution, Fourier analysis, image pyramids and blending, homographies and image mosaics, and automatic image alignment.</p>
-              <a href="https://chuhuihan.me/cs180-portfolio/index.html" target = "_blank" rel = "noopener noreferrer" class="btn-accent inline-flex items-center bg-neutral-secondary-medium box-border border shadow-xs font-mono leading-5 rounded-base text-sm px-4 py-2.5 focus:ring-4 focus:ring-neutral-tertiary focus:outline-none">
+              <a href="https://chuhuihan.github.io/cs180-portfolio/index.html" target = "_blank" rel = "noopener noreferrer" class="btn-accent inline-flex items-center bg-neutral-secondary-medium box-border border shadow-xs font-mono leading-5 rounded-base text-sm px-4 py-2.5 focus:ring-4 focus:ring-neutral-tertiary focus:outline-none">
                 cs180 projects
               </a>
             </div>
@@ -76,6 +134,7 @@
             <div class="content pr-2">
               <time class="text-sm font-mono leading-none text-body">APRIL 2025 - MAY 2025</time>
               <h3 class="text-lg font-mono bold text-heading my-2">Perceptrix</h3>
+              <p class="tech-stack">React · Expo · TensorFlow.js · AR</p>
               <p class="mb-4 text-base font-normal text-body">Augmented-reality glasses try-on app that detects a user’s face shape and recommends compatible eyewear styles.
 
                 Built with React and Expo, using TensorFlow.js for face detection and face-shape classification. Implemented real-time virtual try-on using AR overlays.
@@ -92,6 +151,7 @@
             <div class="content pr-2">
               <time class="mb-1 text-sm font-mono leading-none text-body">JUNE 2024 - AUGUST 2024</time>
               <h3 class="text-lg font-mono bold text-heading my-2">Football Analysis System</h3>
+              <p class="tech-stack">YOLOv8 · OpenCV · K-means · Optical flow</p>
               <p class="text-base font-normal text-body">Real-time football analytics system leveraging computer vision and machine learning to track players, referees, and the ball during live gameplay.
 
                 Trained YOLOv8 on Bundesliga match footage for object detection, applied K-means clustering to group players by team, and used optical flow to track player movement and speed across frames.
@@ -105,6 +165,7 @@
             <div class="content pr-2">
               <time class="mb-1 text-sm font-mono leading-none text-body">AUG 2023 - DEC 2023</time>
               <h3 class="text-lg font-mono bold text-heading my-2">Artificial Intelligence</h3>
+              <p class="tech-stack">Python · Search · MDPs · Probabilistic inference · ML</p>
               <p class="mb-4 text-base font-normal text-body">Collection of hands-on projects for UC Berkeley CS188 exploring intelligent decision-making, planning, learning, and reasoning under uncertainty. Projects ranged from search and game-playing agents to probabilistic inference systems and classical machine learning models implemented from scratch.
               </p>
               <a href="https://github.com/chuhuihan/cs188" target = "_blank" rel = "noopener noreferrer" class="btn-accent inline-flex items-center bg-neutral-secondary-medium box-border border shadow-xs font-mono leading-5 rounded-base text-sm px-4 py-2.5 focus:ring-4 focus:ring-neutral-tertiary focus:outline-none">
@@ -115,19 +176,9 @@
           <li class="timeline-item relative mb-6 pl-4">
             <span class="dot absolute -left-2 top-3 w-3 h-3 rounded-full bg-zinc-400 border-2 border-white/10 transition-transform"></span>
             <div class="content pr-2">
-              <time class="mb-1 text-sm font-mono leading-none text-body">JUN 2023 - AUG 2023</time>
-              <h3 class="text-lg font-mono bold text-heading my-2">Semester Abroad @ Hong Kong University of Science and Technology</h3>
-              <p class="text-base font-normal text-body">Studied database systems and completed a capstone project optimizing an internal student-faculty project matching platform.
-
-                Improved query performance by 3× through indexing optimization, query restructuring, and eliminating inefficient joins. Gained hands-on experience with performance profiling and real-world SQL optimization.
-              </p>
-            </div>
-          </li>
-          <li class="timeline-item relative mb-6 pl-4">
-            <span class="dot absolute -left-2 top-3 w-3 h-3 rounded-full bg-zinc-400 border-2 border-white/10 transition-transform"></span>
-            <div class="content pr-2">
               <time class="mb-1 text-sm font-mono leading-none text-body">MAR 2022 - MAY 2022</time>
               <h3 class="text-lg font-mono bold text-heading my-2">Gitlet</h3>
+              <p class="tech-stack">Java · Graphs · Persistent data structures</p>
               <p class="mb-4 text-base font-normal text-body">A simplified version control system inspired by Git, supporting core version control features such as repository initialization, staging, committing, branching, merging, and checkout.
 
                 Built in Java, using underlying data structures to efficiently store commit graphs, file snapshots, and branch pointers, using multiple different algorithms to traverse commit graph and support git functionality.</p>
@@ -146,5 +197,6 @@
       
     </div>
   </main>
+  <script src="theme.js"></script>
 </body>
 </html>

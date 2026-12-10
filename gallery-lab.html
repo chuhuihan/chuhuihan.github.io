@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gallery Lab – Chuhui Han</title>
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("theme") || "dark";
+        var accent = localStorage.getItem("accent") || "#5397e4";
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.setProperty("--accent", accent);
+        var cleaned = accent.replace("#", "");
+        if (cleaned.length === 3) cleaned = cleaned.split("").map(function (c) { return c + c; }).join("");
+        var n = parseInt(cleaned, 16);
+        document.documentElement.style.setProperty(
+          "--accent-muted",
+          "rgba(" + ((n >> 16) & 255) + ", " + ((n >> 8) & 255) + ", " + (n & 255) + ", 0.25)"
+        );
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="gallery-lab.css" />
+</head>
+
+<body class="min-h-screen text-zinc-100 flex flex-col">
+  <div class="theme-dock">
+    <div class="theme-dock-hit">
+      <button type="button" class="theme-dock-hint" aria-label="Show theme controls"></button>
+      <div class="theme-controls" role="group" aria-label="Theme controls">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+        </button>
+        <div class="accent-picker" role="group" aria-label="Accent color">
+          <button type="button" class="accent-swatch" data-accent="#5397e4" style="--swatch:#5397e4" aria-label="Blue accent" aria-pressed="true"></button>
+          <button type="button" class="accent-swatch" data-accent="#2a9d8f" style="--swatch:#2a9d8f" aria-label="Teal accent" aria-pressed="false"></button>
+          <button type="button" class="accent-swatch" data-accent="#e07a5f" style="--swatch:#e07a5f" aria-label="Coral accent" aria-pressed="false"></button>
+          <button type="button" class="accent-swatch" data-accent="#c9a227" style="--swatch:#c9a227" aria-label="Gold accent" aria-pressed="false"></button>
+          <button type="button" class="accent-swatch" data-accent="#6b8f71" style="--swatch:#6b8f71" aria-label="Sage accent" aria-pressed="false"></button>
+          <label class="accent-custom" aria-label="Custom accent color" aria-pressed="false">
+            <input type="color" id="accent-custom" value="#5397e4" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full flex-1">
+    <div class="mx-auto max-w-5xl w-full px-6 py-8 md:py-12 space-y-8">
+      <header class="flex flex-col items-center md:items-start gap-4 text-center md:text-left">
+        <a href="about.html" class="link-accent font-mono group w-fit text-sm">
+          <span class="ml-1 inline-block transition-transform group-hover:translate-x-[-0.2rem]">←</span> <span class="underline decoration-dotted underline-offset-4">about</span>
+        </a>
+        <h1 class="font-[Newsreader] italic text-3xl md:text-4xl leading-tight">Gallery Lab</h1>
+        <p class="font-mono text-zinc-400 text-sm max-w-2xl">
+          Prototype playground — pick a style below to compare how the same photo sets feel. Temporary page; not linked from the public site.
+        </p>
+      </header>
+
+      <nav class="lab-picker" aria-label="Gallery style prototypes">
+        <p class="lab-picker-label font-mono text-xs text-zinc-500">hybrids</p>
+        <div class="lab-picker-row" role="tablist" id="lab-style-tabs">
+          <button type="button" role="tab" data-style="shelf-swipe" class="is-active lab-pick-featured" aria-selected="true">tabbed + swipe + lightbox</button>
+          <button type="button" role="tab" data-style="shelf-mosaic" class="lab-pick-featured" aria-selected="false">tabbed + mosaic + lightbox</button>
+        </div>
+        <p class="lab-picker-label font-mono text-xs text-zinc-500 lab-picker-label--secondary">singles</p>
+        <div class="lab-picker-row" role="tablist" aria-label="Single style prototypes">
+          <button type="button" role="tab" data-style="current" aria-selected="false">current</button>
+          <button type="button" role="tab" data-style="polaroid" aria-selected="false">polaroid</button>
+          <button type="button" role="tab" data-style="mosaic" aria-selected="false">peek mosaic</button>
+          <button type="button" role="tab" data-style="swipe" aria-selected="false">swipe</button>
+          <button type="button" role="tab" data-style="kenburns" aria-selected="false">ken burns</button>
+          <button type="button" role="tab" data-style="lightbox" aria-selected="false">lightbox</button>
+          <button type="button" role="tab" data-style="tabbed" aria-selected="false">tabbed shelf</button>
+          <button type="button" role="tab" data-style="scrub" aria-selected="false">hover scrub</button>
+        </div>
+        <p class="lab-hint font-mono text-xs text-zinc-500" id="lab-hint"></p>
+      </nav>
+
+      <div id="lab-stage" class="lab-stage" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <div id="lab-lightbox" class="lab-lightbox" hidden>
+    <button type="button" class="lab-lightbox-backdrop" data-lightbox-close aria-label="Close lightbox"></button>
+    <div class="lab-lightbox-dialog" role="dialog" aria-modal="true" aria-label="Photo viewer">
+      <button type="button" class="lab-lightbox-close" data-lightbox-close aria-label="Close">×</button>
+      <button type="button" class="lab-lightbox-nav lab-lightbox-prev" data-lightbox-prev aria-label="Previous photo">‹</button>
+      <img src="" alt="" id="lab-lightbox-img" />
+      <button type="button" class="lab-lightbox-nav lab-lightbox-next" data-lightbox-next aria-label="Next photo">›</button>
+      <p class="lab-lightbox-caption font-mono text-xs" id="lab-lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="theme.js"></script>
+  <script src="gallery-lab.js"></script>
+</body>
+</html>

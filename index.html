@@ -1,19 +1,97 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Chuhui Han</title>
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("theme") || "dark";
+        var accent = localStorage.getItem("accent") || "#5397e4";
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.setProperty("--accent", accent);
+        var cleaned = accent.replace("#", "");
+        if (cleaned.length === 3) cleaned = cleaned.split("").map(function (c) { return c + c; }).join("");
+        var n = parseInt(cleaned, 16);
+        document.documentElement.style.setProperty(
+          "--accent-muted",
+          "rgba(" + ((n >> 16) & 255) + ", " + ((n >> 8) & 255) + ", " + (n & 255) + ", 0.25)"
+        );
+        var atm = localStorage.getItem("atmosphere") || localStorage.getItem("atmPreview") || "none";
+        var allowed = { none: 1, glow: 1, grid: 1, motion: 1, horizon: 1, scan: 1 };
+        if (!allowed[atm]) atm = "none";
+        document.documentElement.setAttribute("data-atm-boot", atm);
+      } catch (e) {}
+    })();
+  </script>
   <!-- TailwindCSS via CDN only (no build setup needed) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body class="min-h-screen bg-[#191A1A] text-zinc-100 flex items-center justify-center">
-  <main class="w-full">
-    <div class="mx-auto max-w-6xl px-6 py-12 md:py-20">
+<body class="home-page min-h-screen text-zinc-100 flex items-center justify-center" data-atm="none">
+  <script>
+    (function () {
+      var atm = document.documentElement.getAttribute("data-atm-boot") || "none";
+      document.body.setAttribute("data-atm", atm);
+      var layer = document.currentScript.nextElementSibling;
+      if (layer && layer.classList.contains("home-atmosphere")) {
+        layer.setAttribute("data-atm", atm);
+      }
+    })();
+  </script>
+  <div class="home-atmosphere" data-atm="none" aria-hidden="true">
+    <div class="atm-sweep"></div>
+    <div class="atm-dust">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </div>
 
-      <div class="grid items-center justify-items-center text-center md:text-left gap-12 md:grid-cols-3">
-        <section class="space-y-4 md:justify-self-end">
+  <div class="theme-dock">
+    <div class="theme-dock-hit">
+      <button type="button" class="theme-dock-hint" aria-label="Show theme controls"></button>
+      <div class="theme-controls theme-controls--with-atm" role="group" aria-label="Theme controls">
+        <div class="theme-controls-row">
+          <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode" aria-pressed="false">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"></path>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+          </button>
+          <div class="accent-picker" role="group" aria-label="Accent color">
+            <button type="button" class="accent-swatch" data-accent="#5397e4" style="--swatch:#5397e4" aria-label="Blue accent" aria-pressed="true"></button>
+            <button type="button" class="accent-swatch" data-accent="#2a9d8f" style="--swatch:#2a9d8f" aria-label="Teal accent" aria-pressed="false"></button>
+            <button type="button" class="accent-swatch" data-accent="#e07a5f" style="--swatch:#e07a5f" aria-label="Coral accent" aria-pressed="false"></button>
+            <button type="button" class="accent-swatch" data-accent="#c9a227" style="--swatch:#c9a227" aria-label="Gold accent" aria-pressed="false"></button>
+            <button type="button" class="accent-swatch" data-accent="#6b8f71" style="--swatch:#6b8f71" aria-label="Sage accent" aria-pressed="false"></button>
+            <label class="accent-custom" aria-label="Custom accent color" aria-pressed="false">
+              <input type="color" id="accent-custom" value="#5397e4" />
+            </label>
+          </div>
+        </div>
+        <div class="theme-controls-row">
+          <button type="button" class="atm-none" data-atm-option="none" aria-pressed="true">none</button>
+          <div class="atm-options" role="group" aria-label="Atmosphere">
+            <button type="button" data-atm-option="glow" aria-pressed="false">glow</button>
+            <button type="button" data-atm-option="grid" aria-pressed="false">grid</button>
+            <button type="button" data-atm-option="motion" aria-pressed="false">motion</button>
+            <button type="button" data-atm-option="horizon" aria-pressed="false">horizon</button>
+            <button type="button" data-atm-option="scan" aria-pressed="false">scan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="relative w-full">
+    <div class="mx-auto max-w-6xl px-6 py-20 md:py-28 lg:py-32">
+
+      <div class="grid items-center justify-items-center text-center md:text-left gap-14 md:gap-16 md:grid-cols-3">
+        <section class="space-y-5 md:justify-self-end">
           <h1 class="font-['Newsreader'] italic leading-tight tracking-tight text-5xl md:text-6xl lg:text-7xl fade-name">
             <span class="block">Chuhui</span>
             <span class="block">Han</span>
@@ -26,39 +104,49 @@
           <p>
             <a href="mailto:chuhuihan@berkeley.edu" class="link-accent inline-block font-mono text-sm md:text-base underline decoration-dotted underline-offset-4 text-sm fade-email">chuhuihan@berkeley.edu</a>
           </p>
+
+          <p class="status-now fade-status font-mono text-xs text-zinc-500">
+            <span class="status-dot" aria-hidden="true"></span>
+            currently: open to opportunities!
+          </p>
         </section>
 
-        <!-- Column 2: Photo (fixed responsive sizes) -->
-        <section class="flex justify-center">
-          <img src="./media/enhanced2.jpg" alt="Photo of Chuhui Han" class="h-44 w-44 md:h-52 md:w-52 lg:h-56 lg:w-56  object-cover ring-1 ring-white/10 fade-photo" />
+        <!-- Column 2: Photo (click a few times to unlock about) -->
+        <section class="photo-egg-wrap flex justify-center">
+          <button type="button" id="photo-egg" class="photo-egg fade-photo ring-1 ring-white/10" aria-label="Portrait of Chuhui Han. Click repeatedly to unlock a surprise.">
+            <span class="photo-egg-inner">
+              <img src="./media/homepage/enhanced2.jpg" alt="" class="photo-egg-face photo-egg-front" />
+              <img src="./media/homepage/casual.jpeg" alt="" class="photo-egg-face photo-egg-back" />
+            </span>
+          </button>
+          <a href="about.html" id="about-reveal" class="about-reveal link-accent font-mono group w-fit text-sm" aria-hidden="true" tabindex="-1">
+            <span class="underline decoration-dotted underline-offset-4">about me!</span>
+            <span class="ml-1 inline-block transition-transform group-hover:translate-x-0.5">→</span>
+          </a>
         </section>
 
         <!-- Column 3: Elsewhere links -->
         <section class="md:justify-self-start fade-links">
-          <h2 class="mb-2 font-mono uppercase tracking-wider text-zinc-400 text-center md:text-left text-[16px]">Elsewhere</h2>
-          <nav class="flex flex-col items-center md:items-start gap-3">
-            <!-- <a href="about.html" class="font-mono group w-fit text-zinc-200 underline decoration-dotted underline-offset-4 hover:text-white text-sm">
-              About Me 
-              <span class="ml-1 inline-block transition-transform group-hover:translate-x-0.5">→</span>
-            </a> -->
-            <a href="experience.html" class="font-mono group w-fit text-zinc-200 underline decoration-dotted underline-offset-4 hover:text-white text-sm">
-              experience 
+          <h2 class="mb-2.5 font-mono uppercase tracking-wider text-zinc-400 text-center md:text-left text-base md:text-lg">Elsewhere</h2>
+          <nav class="flex flex-col items-center md:items-start gap-3.5">
+            <a href="experience.html" class="link-accent font-mono group w-fit text-sm md:text-base">
+              <span class="underline decoration-dotted underline-offset-4">experience</span>
               <span class="ml-1 inline-block transition-transform group-hover:translate-x-0.5">→</span>
             </a>
-            <a href="projects.html" class="link-accent font-mono group w-fit underline decoration-dotted underline-offset-4 text-sm">
-              projects 
+            <a href="projects.html" class="link-accent font-mono group w-fit text-sm md:text-base">
+              <span class="underline decoration-dotted underline-offset-4">projects</span>
               <span class="ml-1 inline-block transition-transform group-hover:translate-x-0.5">→</span>
             </a>
-            <a href="https://www.linkedin.com/in/chuhuihan/" target="_blank" rel = "noopener noreferrer" class="link-accent font-mono group w-fit underline decoration-dotted underline-offset-4 text-sm">
-              linkedin 
+            <a href="https://www.linkedin.com/in/chuhuihan/" target="_blank" rel = "noopener noreferrer" class="link-accent font-mono group w-fit text-sm md:text-base">
+              <span class="underline decoration-dotted underline-offset-4">linkedin</span>
               <span class="ml-1 inline-block transition-transform group-hover:translate-x-0.5">↗</span>
             </a>
-            <a href="https://github.com/chuhuihan" target="_blank" rel = "noopener noreferrer" class="link-accent font-mono group w-fit underline decoration-dotted underline-offset-4 text-sm">
-              github 
+            <a href="https://github.com/chuhuihan" target="_blank" rel = "noopener noreferrer" class="link-accent font-mono group w-fit text-sm md:text-base">
+              <span class="underline decoration-dotted underline-offset-4">github</span>
               <span class="ml-1 inline-block transition-transform group-hover:translate-x-0.5">↗</span>
             </a>
-            <a href="./media/chuhuihan resume.pdf" target = "_blank" rel = "noopener noreferrer" download="chuhuihan resume.pdf" class="link-accent font-mono group w-fit underline decoration-dotted underline-offset-4 text-sm">
-              resume
+            <a href="./media/pdfs/chuhuihan resume.pdf" target = "_blank" rel = "noopener noreferrer" download="chuhuihan resume.pdf" class="link-accent font-mono group w-fit text-sm md:text-base">
+              <span class="underline decoration-dotted underline-offset-4">resume</span>
               <span class="ml-1 inline-block transition-transform group-hover:translate-y-0.5">↓</span>
             </a>
           </nav>
@@ -66,5 +154,7 @@
       </div>
     </div>
   </main>
+  <script src="theme.js"></script>
+  <script src="eggs.js"></script>
 </body>
 </html>

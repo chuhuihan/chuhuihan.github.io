@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About – Chuhui Han</title>
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("theme") || "dark";
+        var accent = localStorage.getItem("accent") || "#5397e4";
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.setProperty("--accent", accent);
+        var cleaned = accent.replace("#", "");
+        if (cleaned.length === 3) cleaned = cleaned.split("").map(function (c) { return c + c; }).join("");
+        var n = parseInt(cleaned, 16);
+        document.documentElement.style.setProperty(
+          "--accent-muted",
+          "rgba(" + ((n >> 16) & 255) + ", " + ((n >> 8) & 255) + ", " + (n & 255) + ", 0.25)"
+        );
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="min-h-screen text-zinc-100 flex flex-col">
+  <div class="theme-dock">
+    <div class="theme-dock-hit">
+      <button type="button" class="theme-dock-hint" aria-label="Show theme controls"></button>
+      <div class="theme-controls" role="group" aria-label="Theme controls">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+        </button>
+        <div class="accent-picker" role="group" aria-label="Accent color">
+          <button type="button" class="accent-swatch" data-accent="#5397e4" style="--swatch:#5397e4" aria-label="Blue accent" aria-pressed="true"></button>
+          <button type="button" class="accent-swatch" data-accent="#2a9d8f" style="--swatch:#2a9d8f" aria-label="Teal accent" aria-pressed="false"></button>
+          <button type="button" class="accent-swatch" data-accent="#e07a5f" style="--swatch:#e07a5f" aria-label="Coral accent" aria-pressed="false"></button>
+          <button type="button" class="accent-swatch" data-accent="#c9a227" style="--swatch:#c9a227" aria-label="Gold accent" aria-pressed="false"></button>
+          <button type="button" class="accent-swatch" data-accent="#6b8f71" style="--swatch:#6b8f71" aria-label="Sage accent" aria-pressed="false"></button>
+          <label class="accent-custom" aria-label="Custom accent color" aria-pressed="false">
+            <input type="color" id="accent-custom" value="#5397e4" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="w-full flex-1">
+    <div class="mx-auto max-w-3xl w-full px-6 py-8 md:py-12 space-y-8">
+      <header class="flex flex-col items-center md:items-start gap-6 text-center md:text-left">
+        <a href="index.html" class="link-accent font-mono group w-fit text-sm">
+          <span class="ml-1 inline-block transition-transform group-hover:translate-x-[-0.2rem]">←</span> <span class="underline decoration-dotted underline-offset-4">home</span>
+        </a>
+        <h1 class="font-[Newsreader] italic text-3xl md:text-4xl lg:text-5xl leading-tight fade-title">
+          About
+        </h1>
+        <p class="font-mono text-zinc-400 text-md fade-phrase">
+          <span class="typewriter typewriter-projects">A little past the resume</span>
+        </p>
+      </header>
+
+      <section class="space-y-5 text-body fade-projects font-normal text-base leading-relaxed">
+        <p>
+          I’m Chuhui — a UC Berkeley CS &amp; DS graduate, and an aspiring software engineer.
+        </p>
+        <p>
+          Outside of work you’ll usually find me playing soccer, cooking up something ambitious (maybe too ambitious), or hanging out with my cat.
+        </p>
+        <p class="font-mono text-sm text-zinc-500">
+          you found the hidden page! nice.
+        </p>
+      </section>
+
+      <section class="about-shelf fade-projects" aria-label="Photo galleries" data-about-shelf>
+        <div class="about-shelf-tabs" role="tablist" aria-label="Gallery topics">
+          <button type="button" role="tab" class="is-active" data-tab="soccer" aria-selected="true">soccer</button>
+          <button type="button" role="tab" data-tab="food" aria-selected="false">food</button>
+          <button type="button" role="tab" data-tab="cat" aria-selected="false">kitty</button>
+        </div>
+
+        <div class="about-shelf-panel is-active" data-panel="soccer" data-label="soccer" data-frame="16 / 10" data-frame-value="1.6" data-orient="landscape">
+          <div class="about-shelf-layout">
+            <div class="about-shelf-media">
+              <div class="about-shelf-viewport" data-viewport style="--shelf-ratio: 16 / 10; --shelf-ratio-value: 1.6">
+                <div class="about-shelf-track" data-track>
+                  <div class="about-shelf-slide"><img src="./media/about/soccer/team.JPEG" alt="Soccer team photo" data-caption="team" draggable="false" /></div>
+                  <div class="about-shelf-slide"><img src="./media/about/soccer/action.JPEG" alt="Soccer action shot" data-caption="action" data-focus="action" draggable="false" /></div>
+                  <div class="about-shelf-slide"><img src="./media/about/soccer/solo.JPEG" alt="Soccer portrait" data-caption="solo" data-focus="solo" draggable="false" /></div>
+                  <div class="about-shelf-slide"><img src="./media/about/soccer/offsides.JPEG" alt="Soccer offsides moment" data-caption="offsides" draggable="false" /></div>
+                  <div class="about-shelf-slide"><img src="./media/about/soccer/soloturned.JPEG" alt="Soccer portrait turned" data-caption="turned" data-focus="turned" draggable="false" /></div>
+                </div>
+              </div>
+              <div class="about-shelf-controls">
+                <button type="button" data-prev aria-label="Previous photo">‹</button>
+                <div class="about-shelf-progress"><span data-progress></span></div>
+                <button type="button" data-next aria-label="Next photo">›</button>
+              </div>
+            </div>
+            <aside class="about-shelf-note">
+              <p class="about-shelf-note-label font-mono text-xs text-zinc-500">soccer</p>
+              <p class="about-shelf-note-body">
+                This is the team I currently play for, Athletic SC ATX! This season, we won UPSL Division 1 with 28 points, promoting us to UPSL Premier next season. We're also currently in the playoff finals!
+              </p>
+              <p class="about-shelf-note-link font-mono text-xs">
+                <a href="https://www.instagram.com/chusocc/" target="_blank" rel="noopener noreferrer" class="link-accent underline decoration-dotted underline-offset-4">follow my soccer journey @chusocc!</a>
+              </p>
+            </aside>
+          </div>
+        </div>
+
+        <div class="about-shelf-panel" data-panel="food" data-label="some dishes i've cooked" data-frame="3 / 4" data-frame-value="0.75" data-orient="portrait">
+          <div class="about-shelf-layout">
+            <div class="about-shelf-media">
+              <div class="about-shelf-viewport" data-viewport style="--shelf-ratio: 3 / 4; --shelf-ratio-value: 0.75">
+                <div class="about-shelf-track" data-track>
+                  <div class="about-shelf-slide"><img src="./media/about/food/kimchijjigae.jpeg" alt="Kimchi jjigae" data-caption="kimchi jjigae" draggable="false" /></div>
+                  <div class="about-shelf-slide"><img src="./media/about/food/katsucurry.jpeg" alt="Katsu curry" data-caption="katsu curry" draggable="false" /></div>
+                  <div class="about-shelf-slide"><img src="./media/about/food/macandsteak.jpeg" alt="Mac and steak" data-caption="mac &amp; steak" draggable="false" /></div>
+                  <div class="about-shelf-slide"><img src="./media/about/food/tomatoegg.jpeg" alt="Tomato egg" data-caption="tomato egg" draggable="false" /></div>
+                </div>
+              </div>
+              <div class="about-shelf-controls">
+                <button type="button" data-prev aria-label="Previous photo">‹</button>
+                <div class="about-shelf-progress"><span data-progress></span></div>
+                <button type="button" data-next aria-label="Next photo">›</button>
+              </div>
+            </div>
+            <aside class="about-shelf-note">
+              <p class="about-shelf-note-label font-mono text-xs text-zinc-500">food</p>
+              <p class="about-shelf-note-body">
+                Some of my favorite dishes I've cooked so far, I love experimenting and learning new recipes! Guilty: I have 300+ recipes saved on Instagram that I swear I'll make one day. 
+                <br>
+                Left to right: Kimchi-jjigae, Katsu curry, Mac and steak, and Tomato egg with rice!
+              </p>
+            </aside>
+          </div>
+        </div>
+
+        <div class="about-shelf-panel" data-panel="cat" data-label="cat" data-frame="3 / 4" data-frame-value="0.75" data-orient="portrait">
+          <div class="about-shelf-layout">
+            <div class="about-shelf-media">
+              <div class="about-shelf-viewport" data-viewport style="--shelf-ratio: 3 / 4; --shelf-ratio-value: 0.75">
+                <div class="about-shelf-track" data-track>
+                  <div class="about-shelf-slide"><img src="./media/about/cat/catsleepy.jpeg" alt="Sleepy cat" data-caption="sleepy" draggable="false" /></div>
+                  <div class="about-shelf-slide"><img src="./media/about/cat/catbed.jpeg" alt="Cat in bed" data-caption="bed" draggable="false" /></div>
+                  <div class="about-shelf-slide"><img src="./media/about/cat/cat.jpeg" alt="Cat portrait" data-caption="portrait" draggable="false" /></div>
+                  <div class="about-shelf-slide"><img src="./media/about/cat/catloaf.jpeg" alt="Cat loaf" data-caption="loaf" draggable="false" /></div>
+                  <div class="about-shelf-slide"><img src="./media/about/cat/catshrimp.jpeg" alt="Cat shrimp pose" data-caption="shrimp" draggable="false" /></div>
+                </div>
+              </div>
+              <div class="about-shelf-controls">
+                <button type="button" data-prev aria-label="Previous photo">‹</button>
+                <div class="about-shelf-progress"><span data-progress></span></div>
+                <button type="button" data-next aria-label="Next photo">›</button>
+              </div>
+            </div>
+            <aside class="about-shelf-note">
+              <p class="about-shelf-note-label font-mono text-xs text-zinc-500">my kitty</p>
+              <p class="about-shelf-note-body">
+                This is my cat Tong Yun, which means sticky rice ball in Chinese. She is the house manager, loaf specialist, and the only real reason I ever put my laptop down.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <footer class="pt-10 border-t border-white/10 text-center md:text-left">
+        <p class="font-mono text-xs text-zinc-500">
+          © 2026 Chuhui Han
+        </p>
+      </footer>
+    </div>
+  </main>
+
+  <div id="about-lightbox" class="about-lightbox" hidden>
+    <button type="button" class="about-lightbox-backdrop" data-lightbox-close aria-label="Close lightbox"></button>
+    <div class="about-lightbox-dialog" role="dialog" aria-modal="true" aria-label="Photo viewer">
+      <button type="button" class="about-lightbox-close" data-lightbox-close aria-label="Close">×</button>
+      <button type="button" class="about-lightbox-nav about-lightbox-prev" data-lightbox-prev aria-label="Previous photo">‹</button>
+      <img src="" alt="" id="about-lightbox-img" />
+      <button type="button" class="about-lightbox-nav about-lightbox-next" data-lightbox-next aria-label="Next photo">›</button>
+      <p class="about-lightbox-caption font-mono text-xs" id="about-lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="theme.js"></script>
+  <script src="slideshow.js"></script>
+</body>
+</html>

@@ -121,9 +121,13 @@
       var label = panel.getAttribute("data-label") || "";
       var index = 0;
       var startX = 0;
+      var startY = 0;
       var deltaX = 0;
       var dragging = false;
       var moved = false;
+      var axis = null;
+      var activePointer = null;
+      var isTouch = false;
 
       applySetFrame(panel);
 
@@ -149,6 +153,16 @@
         openLightbox(images, index, label);
       }
 
+      function resetGesture() {
+        dragging = false;
+        moved = false;
+        axis = null;
+        activePointer = null;
+        deltaX = 0;
+        viewport.classList.remove("is-dragging");
+        track.classList.remove("is-instant");
+      }
+
       panel.querySelector("[data-prev]").addEventListener("click", function () {
         show(index - 1);
       });
@@ -157,30 +171,77 @@
       });
 
       viewport.addEventListener("pointerdown", function (e) {
-        viewport.setPointerCapture(e.pointerId);
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        isTouch = e.pointerType === "touch" || e.pointerType === "pen";
         dragging = true;
         moved = false;
+        axis = null;
+        activePointer = e.pointerId;
         startX = e.clientX;
+        startY = e.clientY;
         deltaX = 0;
-        viewport.classList.add("is-dragging");
-        track.classList.add("is-instant");
+        // Desktop keeps immediate capture; phone waits until the gesture is clearly horizontal
+        // so vertical page scrolling still works.
+        if (!isTouch) {
+          viewport.setPointerCapture(e.pointerId);
+          viewport.classList.add("is-dragging");
+          track.classList.add("is-instant");
+        }
       });
       viewport.addEventListener("pointermove", function (e) {
-        if (!dragging) return;
-        deltaX = e.clientX - startX;
+        if (!dragging || e.pointerId !== activePointer) return;
+        var dx = e.clientX - startX;
+        var dy = e.clientY - startY;
+
+        if (!axis) {
+          if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+          axis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+          if (axis === "y") {
+            // Vertical intent: abandon gallery drag so the page can scroll.
+            if (viewport.hasPointerCapture && viewport.hasPointerCapture(e.pointerId)) {
+              viewport.releasePointerCapture(e.pointerId);
+            }
+            resetGesture();
+            apply(false);
+            return;
+          }
+          if (isTouch) {
+            try {
+              viewport.setPointerCapture(e.pointerId);
+            } catch (err) {}
+            viewport.classList.add("is-dragging");
+            track.classList.add("is-instant");
+          }
+        }
+
+        if (axis !== "x") return;
+        deltaX = dx;
         if (Math.abs(deltaX) > 8) moved = true;
         apply(true);
       });
-      function onUp() {
-        if (!dragging) return;
-        dragging = false;
-        viewport.classList.remove("is-dragging");
-        track.classList.remove("is-instant");
+      function onUp(e) {
+        if (!dragging || (activePointer != null && e.pointerId !== activePointer)) return;
+        var wasTouch = isTouch;
+        var wasMoved = moved;
+        var wasAxis = axis;
+        var finalDelta = deltaX;
+        resetGesture();
+
+        if (wasAxis === "y") {
+          apply(false);
+          return;
+        }
+
         var threshold = viewport.clientWidth * 0.18;
-        if (deltaX < -threshold) show(index + 1);
-        else if (deltaX > threshold) show(index - 1);
-        else if (!moved) expand();
-        else show(index);
+        if (finalDelta < -threshold) show(index + 1);
+        else if (finalDelta > threshold) show(index - 1);
+        else if (!wasMoved && wasAxis !== "y") {
+          // Phone: only open lightbox on a clear tap (no drag axis). Desktop unchanged.
+          if (!wasTouch || wasAxis === null) expand();
+          else show(index);
+        } else {
+          show(index);
+        }
       }
       viewport.addEventListener("pointerup", onUp);
       viewport.addEventListener("pointercancel", onUp);

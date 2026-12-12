@@ -48,6 +48,21 @@ body {
   overflow: hidden;
 }
 
+/* Phone: let the home page scroll when content exceeds the viewport */
+@media (max-width: 767px) {
+  body.home-page {
+    overflow-x: hidden;
+    overflow-y: auto;
+    align-items: flex-start;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  body.home-page > main {
+    width: 100%;
+  }
+}
+
 .home-atmosphere {
   pointer-events: none;
   position: fixed;
@@ -376,6 +391,14 @@ body {
   user-select: none;
   width: 100%;
   aspect-ratio: var(--shelf-ratio, 4 / 3);
+}
+
+@media (max-width: 767px) {
+  .about-shelf-viewport {
+    /* Prefer vertical page scroll; horizontal swipes still handled in JS once locked. */
+    touch-action: pan-y;
+    cursor: default;
+  }
 }
 
 .about-shelf-viewport.is-dragging {
@@ -1107,6 +1130,25 @@ a.btn-accent:hover {
   gap: 0.45rem;
   padding: 0.55rem 0.85rem 0.85rem;
   min-width: 4.5rem;
+}
+
+/* Phone: keep the dock clear of the centered ← home link */
+@media (max-width: 767px) {
+  .theme-dock {
+    left: auto;
+    right: 0.35rem;
+    transform: none;
+  }
+
+  .theme-dock-hit {
+    align-items: flex-end;
+    min-width: 0;
+    padding: 0.45rem 0.55rem 0.65rem;
+  }
+
+  .theme-controls {
+    transform-origin: top right;
+  }
 }
 
 .theme-dock-hint {

@@ -91,18 +91,33 @@
     <div class="mx-auto max-w-6xl px-6 py-20 md:py-28 lg:py-32">
 
       <div class="grid items-center justify-items-center text-center md:text-left gap-14 md:gap-16 md:grid-cols-3">
-        <section class="space-y-5 md:justify-self-end">
+        <section class="home-intro space-y-5 md:justify-self-end">
           <h1 class="font-['Newsreader'] italic leading-tight tracking-tight text-5xl md:text-6xl lg:text-7xl fade-name">
             <span class="block">Chuhui</span>
             <span class="block">Han</span>
           </h1>
 
-          <p class="font-mono mx-auto md:mx-0 text-zinc-300 text-base text-sm">
-            <span class="typewriter typewriter-home">UC Berkeley 25' CS & DS</span>
+          <p class="home-kicker font-mono text-zinc-300 text-sm">
+            <span class="typewriter-slot">
+              <span class="typewriter-strut" aria-hidden="true">UC Berkeley 25' CS & DS</span>
+              <span class="typewriter typewriter-home">UC Berkeley 25' CS & DS</span>
+            </span>
           </p>
 
           <p>
-            <a href="mailto:chuhuihan@berkeley.edu" class="link-accent inline-block font-mono text-sm md:text-base underline decoration-dotted underline-offset-4 text-sm fade-email">chuhuihan@berkeley.edu</a>
+            <a href="mailto:chuhuihan@berkeley.edu" class="mail-link link-accent font-mono text-sm md:text-base fade-email">
+              <span class="underline decoration-dotted underline-offset-4">chuhuihan@berkeley.edu</span>
+              <span class="mail-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3.5 8.5h17v10.5h-17z" />
+                  <path class="mail-flap" d="M4 9.2 12 14.6 20 9.2" />
+                  <g class="mail-letter">
+                    <rect x="6" y="9.5" width="12" height="7" rx="0.8" fill="currentColor" stroke="none" />
+                    <path d="M8 12h8M8 14.4h5" stroke="var(--bg)" stroke-width="1.15" />
+                  </g>
+                </svg>
+              </span>
+            </a>
           </p>
 
           <p class="status-now fade-status font-mono text-xs text-zinc-500">
@@ -112,16 +127,16 @@
         </section>
 
         <!-- Column 2: Photo (click a few times to unlock about) -->
-        <section class="photo-egg-wrap flex justify-center">
-          <button type="button" id="photo-egg" class="photo-egg fade-photo ring-1 ring-white/10" aria-label="Portrait of Chuhui Han. Click repeatedly to unlock a surprise.">
+        <section class="photo-egg-wrap fade-photo flex justify-center">
+          <button type="button" id="photo-egg" class="photo-egg" aria-label="Portrait of Chuhui Han. Click repeatedly to unlock a surprise.">
             <span class="photo-egg-inner">
               <img src="./media/homepage/enhanced2.jpg" alt="" class="photo-egg-face photo-egg-front" />
               <img src="./media/homepage/casual.jpeg" alt="" class="photo-egg-face photo-egg-back" />
             </span>
           </button>
           <a href="about.html" id="about-reveal" class="about-reveal link-accent font-mono group w-fit text-sm" aria-hidden="true" tabindex="-1">
-            <span class="underline decoration-dotted underline-offset-4">about me!</span>
-            <span class="ml-1 inline-block transition-transform group-hover:translate-x-0.5">→</span>
+            <span class="about-reveal-text underline decoration-dotted underline-offset-4">about me!</span>
+            <span class="about-reveal-arrow inline-block group-hover:translate-x-0.5">→</span>
           </a>
         </section>
 
